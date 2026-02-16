@@ -1,0 +1,11 @@
+{
+  "name": "@redpill/api",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node src/index.js",
+    "build": "echo \"No build configured for api\"",
+    "lint": "echo \"No lint configured for api\"",
+    "test": "NODE_OPTIONS=--experimental-vm-modules jest"
+  }
+}

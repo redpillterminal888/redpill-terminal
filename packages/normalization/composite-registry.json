@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "composites": [
+    {
+      "composite_canonical_id": "COMPOSITE.FED_WALCL_AND_UST_DEBT.MONTHLY",
+      "source_series_ids": [
+        "FED.WALCL.TOTAL_ASSETS.MONTHLY.BILLIONS_USD",
+        "UST.DEBT_TO_PENNY.TOTAL_PUBLIC_DEBT_OUTSTANDING.MONTHLY.TRILLIONS_USD"
+      ],
+      "frequency": "Monthly",
+      "description": "Side-by-side monthly observations for normalized Federal Reserve total assets and normalized U.S. Treasury total public debt outstanding."
+    }
+  ]
+}

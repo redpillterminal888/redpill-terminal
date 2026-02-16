@@ -1,0 +1,14 @@
+{
+  "name": "@redpill/normalization",
+  "private": true,
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "build": "echo \"No build configured for normalization\"",
+    "lint": "echo \"No lint configured for normalization\"",
+    "test": "echo \"No tests configured for normalization\"",
+    "normalize:fed-walcl": "node src/normalize-fed-walcl.js",
+    "normalize:us-treasury-debt": "node src/normalize-us-treasury-debt.js",
+    "build:composite-fed-ust": "node src/build-fed-ust-composite.js"
+  }
+}

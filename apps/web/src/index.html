@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RedPill Terminal</title>
+    <style>
+      body {
+        font-family: "Inter", "Segoe UI", sans-serif;
+        margin: 0;
+        padding: 40px;
+        background: #0d0f14;
+        color: #f5f5f5;
+      }
+      .card {
+        max-width: 1100px;
+        margin: 0 auto;
+        background: #151824;
+        border: 1px solid #2a3042;
+        border-radius: 12px;
+        padding: 32px;
+      }
+      .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+      }
+      h1 {
+        margin-top: 0;
+      }
+      .meta {
+        color: #9aa3b2;
+        line-height: 1.5;
+      }
+      .tag {
+        display: inline-block;
+        margin-top: 16px;
+        padding: 6px 12px;
+        border-radius: 999px;
+        background: #21273a;
+        color: #d6d9e0;
+        font-size: 12px;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+      .status {
+        margin: 12px 0 0;
+        font-size: 13px;
+        color: #c6ccda;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+        margin: 20px 0;
+      }
+      .label {
+        font-size: 12px;
+        color: #8c96a8;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+      .value {
+        font-size: 14px;
+        margin-top: 4px;
+        word-break: break-word;
+      }
+      select {
+        width: 100%;
+        background: #21273a;
+        color: #f5f5f5;
+        border: 1px solid #2a3042;
+        border-radius: 8px;
+        padding: 8px;
+        margin-top: 4px;
+      }
+      ul {
+        margin: 4px 0 0;
+        padding-left: 18px;
+      }
+      li {
+        margin: 4px 0;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 12px;
+      }
+      th,
+      td {
+        text-align: left;
+        padding: 8px 10px;
+        border-bottom: 1px solid #2a3042;
+        font-size: 14px;
+        vertical-align: top;
+      }
+      th {
+        color: #9aa3b2;
+        font-weight: 600;
+      }
+      div[data-summary-text] p {
+        margin: 6px 0;
+      }
+      .mode-toggle {
+        display: inline-flex;
+        border: 1px solid #2a3042;
+        border-radius: 8px;
+        overflow: hidden;
+      }
+      .mode-toggle button {
+        background: #21273a;
+        color: #d6d9e0;
+        border: 0;
+        padding: 8px 12px;
+        cursor: pointer;
+      }
+      .mode-toggle button.active {
+        background: #2f5cff;
+        color: #fff;
+      }
+      .v2-badge {
+        display: inline-block;
+        margin-top: 12px;
+        padding: 6px 10px;
+        border-radius: 999px;
+        background: #1f3a2a;
+        color: #b8f3cc;
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+      .v2-card {
+        margin-top: 16px;
+        padding: 12px;
+        border: 1px solid #2a3042;
+        border-radius: 8px;
+        background: #101522;
+      }
+      .v2-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+        margin-top: 8px;
+      }
+      .v2-controls {
+        display: flex;
+        gap: 10px;
+        margin-top: 12px;
+        align-items: center;
+      }
+      .v2-controls input {
+        background: #21273a;
+        color: #f5f5f5;
+        border: 1px solid #2a3042;
+        border-radius: 8px;
+        padding: 8px;
+        min-width: 280px;
+      }
+      .v2-controls button {
+        background: #21273a;
+        color: #f5f5f5;
+        border: 1px solid #2a3042;
+        border-radius: 8px;
+        padding: 8px 12px;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <div class="header">
+        <h1>RedPill Terminal</h1>
+        <div class="mode-toggle" data-mode-toggle>
+          <button data-mode="v1" class="active">V1 Canonical</button>
+          <button data-mode="v2">V2 Derived</button>
+        </div>
+      </div>
+      <p class="meta v1-only">
+        Read-only composite data view. No analytics, commentary, or recommendations are implemented.
+      </p>
+      <p class="meta v1-only">
+        This UI presents side-by-side values from source series with neutral, descriptive structure.
+      </p>
+      <p class="status" data-status>Awaiting data.</p>
+
+      <div class="grid v1-only">
+        <div>
+          <div class="label">Composite Series</div>
+          <select data-composite-select aria-label="Composite series selector"></select>
+        </div>
+        <div>
+          <div class="label">Canonical Series ID</div>
+          <div class="value" data-series-name>—</div>
+        </div>
+        <div>
+          <div class="label">Frequency</div>
+          <div class="value" data-frequency>—</div>
+        </div>
+        <div>
+          <div class="label">Time Window</div>
+          <select data-time-window-select aria-label="Time window selector">
+            <option value="12">Last 12 months</option>
+            <option value="24">Last 24 months</option>
+            <option value="60">Last 60 months</option>
+            <option value="all">All available months</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="v1-only">
+        <div class="label">Source Series IDs</div>
+        <ul data-source-series></ul>
+      </div>
+
+      <div class="v1-only" data-summary-section style="display: none; margin-top: 16px;">
+        <div class="label">Descriptive summary (AI-generated) [V1]</div>
+        <div class="value" data-summary-text></div>
+      </div>
+
+      <div class="v1-only" data-export-section style="display: none; margin-top: 16px;">
+        <a data-export-csv href="#" download>Download CSV (V1)</a>
+        <span style="margin: 0 8px;">|</span>
+        <a data-export-json href="#" download>Download JSON (V1)</a>
+      </div>
+
+      <div class="label v1-only" style="margin-top: 20px">Composite observations (V1 filtered view, side-by-side values)</div>
+      <table class="v1-only">
+        <thead data-observations-head></thead>
+        <tbody data-observations></tbody>
+      </table>
+
+      <div data-v2-panel style="display: none;">
+        <span class="v2-badge">Derived (V2)</span>
+        <div class="v2-card">
+          <div class="label">Assumptions (V2)</div>
+          <div class="v2-grid">
+            <div>
+              <div class="label">Method</div>
+              <div class="value" data-v2-method>—</div>
+            </div>
+            <div>
+              <div class="label">Lookback</div>
+              <div class="value" data-v2-lookback>—</div>
+            </div>
+            <div>
+              <div class="label">Derived From</div>
+              <div class="value" data-v2-derived-from>—</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="label" style="margin-top: 16px;">V2 analytics observations</div>
+        <table>
+          <thead data-v2-analytics-head></thead>
+          <tbody data-v2-analytics-body></tbody>
+        </table>
+
+        <div class="v2-controls">
+          <input data-v2-against-input placeholder="Comparison canonical series ID (e.g. UST.DEBT_TO_PENNY.TOTAL_PUBLIC_DEBT_OUTSTANDING)" />
+          <button data-v2-load-comparison type="button">Load Comparison</button>
+        </div>
+
+        <div class="label" style="margin-top: 16px;">V2 comparison observations</div>
+        <table>
+          <thead data-v2-comparison-head></thead>
+          <tbody data-v2-comparison-body></tbody>
+        </table>
+      </div>
+
+    </div>
+    <script src="/app.js"></script>
+    <script src="/v2/panel.js"></script>
+  </body>
+</html>

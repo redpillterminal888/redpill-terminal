@@ -1,0 +1,11 @@
+{
+  "name": "@redpill/web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node src/index.js",
+    "build": "echo \"No build configured for web\"",
+    "lint": "echo \"No lint configured for web\"",
+    "test": "echo \"No tests configured for web\""
+  }
+}

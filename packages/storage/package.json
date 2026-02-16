@@ -1,0 +1,11 @@
+{
+  "name": "@redpill/storage",
+  "private": true,
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "build": "echo \"No build configured for storage\"",
+    "lint": "echo \"No lint configured for storage\"",
+    "test": "echo \"No tests configured for storage\""
+  }
+}

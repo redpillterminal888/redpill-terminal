@@ -1,0 +1,11 @@
+{
+  "name": "@redpill/analytics",
+  "private": true,
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "build": "echo \"No build configured for analytics\"",
+    "lint": "echo \"No lint configured for analytics\"",
+    "test": "echo \"No tests configured for analytics\""
+  }
+}
