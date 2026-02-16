@@ -1,0 +1,12 @@
+{
+  "name": "@redpill/ai-synthesis",
+  "private": true,
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "build": "echo \"No build configured for ai-synthesis\"",
+    "lint": "echo \"No lint configured for ai-synthesis\"",
+    "test": "echo \"No tests configured for ai-synthesis\"",
+    "summary:from-file": "node src/generate-summary-from-file.js"
+  }
+}

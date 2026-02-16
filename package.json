@@ -1,0 +1,21 @@
+{
+  "name": "redpill-terminal",
+  "private": true,
+  "devDependencies": {
+    "jest": "^29.7.0"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "start:api": "npm --workspace apps/api run start",
+    "start:web": "npm --workspace apps/web run start",
+    "dev:seed": "node scripts/seed-local.js",
+    "dev:start": "node scripts/start-local.js",
+    "dev": "npm run dev:seed && npm run dev:start",
+    "build": "npm --workspaces --if-present run build",
+    "lint": "npm --workspaces --if-present run lint",
+    "test": "npm --workspaces --if-present run test"
+  }
+}

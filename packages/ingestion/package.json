@@ -1,0 +1,13 @@
+{
+  "name": "@redpill/ingestion",
+  "private": true,
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "ingest:fed-walcl": "node src/fed-walcl-ingest.js",
+    "build": "echo \"No build configured for ingestion\"",
+    "lint": "echo \"No lint configured for ingestion\"",
+    "test": "echo \"No tests configured for ingestion\"",
+    "ingest:us-treasury-debt": "node src/us-treasury-debt-ingest.js"
+  }
+}
